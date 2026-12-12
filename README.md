@@ -405,4 +405,4 @@ Stated plainly: finite sequences are never exactly ultrametric. **539 of 560 clo
 
 ## Formal epigenetics (added 2026-12-12)
 
-[`formal/Epigenetics/`](formal/Epigenetics/README.md): six self-contained Lean 4.34.1 modules (35 theorems, no `sorry`, standard axioms only) on when a small epigenetic marking model can and cannot hold a memory: exact bistability witness, exact region for a symmetric sub-family, a necessary condition in the full model, and two uniqueness thresholds. Mathematics about model equations; no statement about a cell or a patient. Written by a language model, compiled, not reviewed by a human.
+[`formal/Epigenetics/`](formal/Epigenetics/README.md): seven self-contained Lean 4.34.1 modules (44 theorems, no `sorry`, standard axioms only) on when a small epigenetic marking model can and cannot hold a memory: exact bistability witness, exact region for a symmetric sub-family, a necessary condition in the full model, and two uniqueness thresholds. Mathematics about model equations; no statement about a cell or a patient. Written by a language model, compiled, not reviewed by a human.
