@@ -400,3 +400,9 @@ Stated plainly: finite sequences are never exactly ultrametric. **539 of 560 clo
 - **[Claude Opus 4.6 Controversy & Epistemic Audit](./docs/CONTROVERSY_AND_EPISTEMIC_AUDIT.md)**
 - **[Full Paper E PDF Manuscript (Mathematical Genetics, `ART` Replication & GUDHI TDA in Lean 4)](./papers/PaperE_Genetics_DNAReplication_ART_LeanFlow_RustySundials_Lean4.pdf)**
 - **[Full Paper D PDF Manuscript (Non-Equilibrium Stochastic Thermodynamics, Jarzynski–Crooks & Chromatin Remodeling in Lean 4)](./papers/PaperD_Biophysics_Genetics_EnergyMaterials_Autoresearch_Lean4.pdf)**
+
+---
+
+## Formal epigenetics (added 2026-12-12)
+
+[`formal/Epigenetics/`](formal/Epigenetics/README.md): six self-contained Lean 4.34.1 modules (35 theorems, no `sorry`, standard axioms only) on when a small epigenetic marking model can and cannot hold a memory: exact bistability witness, exact region for a symmetric sub-family, a necessary condition in the full model, and two uniqueness thresholds. Mathematics about model equations; no statement about a cell or a patient. Written by a language model, compiled, not reviewed by a human.
