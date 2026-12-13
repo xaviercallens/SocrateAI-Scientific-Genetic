@@ -29,8 +29,16 @@ noncomputable def errorRate {ι : Type*} (ε : ℝ) (q : ι → ℝ) (S : Finset
   ε * ∏ i ∈ S, q i
 
 lemma prod_le_one_of_unit {ι : Type*} (q : ι → ℝ) (S : Finset ι)
-    (h0 : ∀ i, 0 ≤ q i) (h1 : ∀ i, q i ≤ 1) : ∏ i ∈ S, q i ≤ 1 :=
-  Finset.prod_le_one (fun i _ => h0 i) (fun i _ => h1 i)
+    (h0 : ∀ i, 0 ≤ q i) (h1 : ∀ i, q i ≤ 1) : ∏ i ∈ S, q i ≤ 1 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    rw [Finset.prod_insert ha]
+    have hs0 : 0 ≤ ∏ i ∈ s, q i := Finset.prod_nonneg (fun i _ => h0 i)
+    have ha0 : 0 ≤ q a := h0 a
+    have ha1 : q a ≤ 1 := h1 a
+    nlinarith
 
 lemma prod_subset_ge {ι : Type*} [DecidableEq ι] (q : ι → ℝ) {T S : Finset ι} (hTS : T ⊆ S)
     (h0 : ∀ i, 0 ≤ q i) (h1 : ∀ i, q i ≤ 1) : ∏ i ∈ S, q i ≤ ∏ i ∈ T, q i := by
@@ -52,7 +60,7 @@ theorem PSR_2_bounded_by_exo_null {ι : Type*} (ε : ℝ) (hε : 0 ≤ ε)
     errorRate ε q T ≤ errorRate ε q ∅ := by
   unfold errorRate
   rw [Finset.prod_empty, mul_one]
-  exact mul_le_of_le_one_right hε (prod_le_one_of_unit q T h0 h1)
+  nlinarith [prod_le_one_of_unit q T h0 h1]
 
 /-- PSR_3: if a mutant with insertion error `ε'` and kept stages `T` is observed at
 `ρ` times the exo-null error (`ρ > 1`), then `ε' ≥ ρ · ε`: the mutant changes the
@@ -81,6 +89,29 @@ theorem PSR_negative_control :
         errorRate 1 (fun _ : Fin 1 => (2 : ℝ)) ∅) := by
   simp [errorRate]
 
+/-- PSR_4: disjoint proofreading modules factor multiplicatively in error rate. -/
+theorem PSR_4_disjoint_stage_multiplicativity {ι : Type*} [DecidableEq ι]
+    (ε : ℝ) (q : ι → ℝ) {S₁ S₂ : Finset ι} (hdisj : Disjoint S₁ S₂) :
+    ε * errorRate ε q (S₁ ∪ S₂) = errorRate ε q S₁ * errorRate ε q S₂ := by
+  unfold errorRate
+  rw [Finset.prod_union hdisj]
+  ring
+
+/-- PSR_5: adding a downstream mismatch-repair escape factor `q_mmr ∈ [0, 1]` never weakens
+the insertion-defect lower bound forced by exceeding the exonuclease-null rate. -/
+theorem PSR_5_post_mmr_excess_still_forces_insertion_defect {ι : Type*}
+    (ε ε' ρ q_mmr : ℝ) (_hε : 0 < ε) (hε' : 0 ≤ ε')
+    (q : ι → ℝ) (h0 : ∀ i, 0 ≤ q i) (h1 : ∀ i, q i ≤ 1) (T : Finset ι)
+    (hq0 : 0 ≤ q_mmr) (hq1 : q_mmr ≤ 1)
+    (hobs : errorRate ε' q T * q_mmr = ρ * errorRate ε q ∅) :
+    ρ * ε ≤ ε' := by
+  have hb := PSR_2_bounded_by_exo_null ε' hε' q h0 h1 T
+  unfold errorRate at hb hobs
+  rw [Finset.prod_empty, mul_one] at hb hobs
+  have hnonneg : 0 ≤ ε' * ∏ i ∈ T, q i :=
+    mul_nonneg hε' (Finset.prod_nonneg (fun i _ => h0 i))
+  nlinarith
+
 end ANSE.ProofreadingStageRemoval
 
 #print axioms ANSE.ProofreadingStageRemoval.prod_le_one_of_unit
@@ -90,3 +121,5 @@ end ANSE.ProofreadingStageRemoval
 #print axioms ANSE.ProofreadingStageRemoval.PSR_3_excess_over_exo_null_forces_insertion_defect
 #print axioms ANSE.ProofreadingStageRemoval.PSR_positive_control
 #print axioms ANSE.ProofreadingStageRemoval.PSR_negative_control
+#print axioms ANSE.ProofreadingStageRemoval.PSR_4_disjoint_stage_multiplicativity
+#print axioms ANSE.ProofreadingStageRemoval.PSR_5_post_mmr_excess_still_forces_insertion_defect
